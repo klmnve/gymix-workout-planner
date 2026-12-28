@@ -2,32 +2,22 @@ package kz.team.gymplanner.exercises
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.*
+import androidx.compose.ui.Modifier
 import java.time.LocalDate
-import kz.team.gymplanner.R
 import kz.team.gymplanner.core.*
 
-/** Жаттығулар анықтамалығы мен статистика: толық нұсқасын 2-адам қосады */
+/** Жаттығулар анықтамалығы мен статистика беттері */
 @Composable
 fun ExercisePages(page: Page, g: Gym, go: Guide, today: LocalDate) =
     when (page.kind) {
         Kind.EXERCISES ->
             Box(Modifier.fillMaxSize().safeDrawingPadding()) { ExercisePicker(null, go::back) }
-        Kind.EXERCISE -> ExercisePage(page.id.toInt(), go::back)
-        else -> Soon(page == go.sheet, go)
+        Kind.EXERCISE -> ExercisePage(page.id.toInt(), go::back, page.key == "result")
+        Kind.STATS -> StatsScreen(g, go, today)
+        Kind.BALANCE -> BalanceScreen(g, go, today)
+        Kind.SETS -> SetsScreen(g, go, today)
+        Kind.BODY -> BodyScreen(g, go, today)
+        Kind.TOP -> TopScreen(g, go, today)
+        Kind.RECORDS -> RecordsScreen(g, go, today)
+        else -> {}
     }
-
-/** Уақытша жазу: барлық бет дайын болғанда бұл функция керек болмайды */
-@Composable
-private fun Soon(sheet: Boolean, go: Guide) {
-    val text =
-        @Composable {
-            Empty(
-                R.drawable.art_clipboard,
-                tr("Бұл бөлім әзірленіп жатыр", "Раздел в разработке", "Coming soon"),
-                tr("Оны 2-адам қосады", "Его добавит участник 2", "Member 2 will add it"),
-            )
-        }
-    if (sheet) FloatSheet(tr("Әзірге жоқ", "Пока нет", "Not ready yet"), null, go::hide) { text() }
-    else Box(Modifier.fillMaxSize(), Alignment.Center) { text() }
-}
