@@ -7,9 +7,17 @@ import java.time.LocalDate
 import kz.team.gymplanner.R
 import kz.team.gymplanner.core.*
 
-/** Басты бет, «Жаттығу» беті және жоспар терезелері: оларды 1-адам қосады */
+/** Басты бет, «Жаттығу» беті, бағдарламалар мен жоспардың терезелері */
 @Composable
-fun PlanPages(page: Page, g: Gym, go: Guide, today: LocalDate) = Soon(page == go.sheet, go)
+fun PlanPages(page: Page, g: Gym, go: Guide, today: LocalDate) {
+    val day = page.date ?: today
+    when (page.kind) {
+        Kind.HOME -> HomeScreen(g, go)
+        Kind.DETAILS -> g.program(page.id)?.let { ProgramSheet(g, go, it) }
+        Kind.REMINDER -> ReminderSheet(g.user, go::hide)
+        else -> Soon(page == go.sheet, go)
+    }
+}
 
 /** Уақытша жазу: барлық бет дайын болғанда бұл функция керек болмайды */
 @Composable
