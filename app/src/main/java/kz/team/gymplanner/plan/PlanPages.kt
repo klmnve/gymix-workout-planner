@@ -13,6 +13,12 @@ fun PlanPages(page: Page, g: Gym, go: Guide, today: LocalDate) {
     val day = page.date ?: today
     when (page.kind) {
         Kind.HOME -> HomeScreen(g, go)
+        Kind.TRAIN -> TrainScreen(g, go)
+        Kind.CATALOG -> CatalogScreen(g, go)
+        Kind.DATES -> DatesSheet(g, go, today)
+        Kind.PLAN -> PlanSheet(g, go, day, today, page.once)
+        Kind.DAY -> DaySheet(g, go, day, today)
+        Kind.SETUP -> templateOf(page.key)?.let { SetupSheet(g, go, it) }
         Kind.DETAILS -> g.program(page.id)?.let { ProgramSheet(g, go, it) }
         Kind.REMINDER -> ReminderSheet(g.user, go::hide)
         else -> Soon(page == go.sheet, go)
