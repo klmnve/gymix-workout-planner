@@ -104,7 +104,7 @@ class ReminderWorker(context: Context, params: WorkerParameters) :
     }
 }
 
-const val REMIND_BEFORE = 30
+const val REMIND_BEFORE = 45
 
 /** Келесі ескертуге дейінгі миллисекунд: жаттығудан 30 минут бұрын */
 fun reminderDelay(now: Calendar, timeMinutes: Int): Long {

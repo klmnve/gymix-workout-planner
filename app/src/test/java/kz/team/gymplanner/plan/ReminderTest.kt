@@ -15,10 +15,10 @@ class ReminderTest {
         return reminderDelay(now, 18 * 60)
     }
 
-    @Test fun laterToday() = assertEquals(30 * 60_000L, delay(17, 0))
+    @Test fun laterToday() = assertEquals(15 * 60_000L, delay(17, 0))
 
-    @Test fun tomorrowIfPassed() = assertEquals(23 * 3_600_000L, delay(18, 30))
+    @Test fun tomorrowIfPassed() = assertEquals(1365 * 60_000L, delay(18, 30))
 
     /** Дәл ескерту минутында қайта шықпауы керек, келесі күнге қойылады */
-    @Test fun exactMinuteGoesToTomorrow() = assertEquals(24 * 3_600_000L, delay(17, 30))
+    @Test fun exactMinuteGoesToTomorrow() = assertEquals(24 * 3_600_000L, delay(17, 15))
 }

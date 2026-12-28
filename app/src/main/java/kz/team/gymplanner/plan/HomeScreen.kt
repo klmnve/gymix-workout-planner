@@ -359,9 +359,9 @@ fun ReminderSheet(user: UserProfile, onClose: () -> Unit) {
     FloatSheet(
         tr("Жаттығу уақыты", "Время тренировки", "Workout time"),
         tr(
-            "30 минут бұрын еске саламыз",
-            "Напомним за 30 минут",
-            "We'll remind you 30 minutes before",
+            "45 минут бұрын еске саламыз",
+            "Напомним за 45 минут",
+            "We'll remind you 45 minutes before",
         ),
         onClose,
         R.drawable.art_stopwatch,
