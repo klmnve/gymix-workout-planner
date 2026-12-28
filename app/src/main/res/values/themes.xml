@@ -1,0 +1,16 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <style name="Theme.Gymix" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@drawable/splash_background</item>
+    <item name="android:statusBarColor">@color/splash_white</item>
+    <item name="android:navigationBarColor">@color/splash_white</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+  </style>
+  <style name="Theme.Gymix.Dark" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@drawable/splash_background_dark</item>
+    <item name="android:statusBarColor">@color/splash_black</item>
+    <item name="android:navigationBarColor">@color/splash_black</item>
+    <item name="android:windowLightStatusBar">false</item>
+    <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+  </style>
+</resources>

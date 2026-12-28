@@ -1,0 +1,12 @@
+<!-- Жүйелік ашылу экранындағы GYMIX жазуы -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="288dp" android:height="288dp" android:viewportWidth="288" android:viewportHeight="288">
+  <group android:translateX="54.000" android:translateY="128.071" android:scaleX="0.26549" android:scaleY="0.26549">
+    <path android:pathData="M26,0L130,0L112,26L36,26L26,36L26,84L36,94L104,94L104,76L60,76L78,51L130,51L130,96L106,120L26,120L0,94L0,26zM156,0L189,0L223,45L257,0L290,0L236,70L236,108L210,120L210,70zM316,120L316,0L343,0L389,55L435,0L462,0L462,108L436,120L436,41L389,95L342,41L342,108zM488,0L514,0L514,108L488,120zM540,0L574,0L609,41L644,0L678,0L627,60L678,120L644,120L609,79L574,120L540,120L591,60z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="678" android:endY="0">
+          <item android:offset="0" android:color="#E0142A"/><item android:offset="0.38" android:color="#C81A3C"/><item android:offset="0.62" android:color="#1B62DC"/><item android:offset="1" android:color="#0B8BEE"/>
+        </gradient>
+      </aapt:attr>
+    </path>
+  </group>
+</vector>
