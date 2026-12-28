@@ -1,52 +1,33 @@
 package kz.team.gymplanner.profile
 
-import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.*
-import androidx.compose.ui.unit.dp
-import java.time.LocalDate
-import kz.team.gymplanner.R
+import java.time.*
 import kz.team.gymplanner.core.*
 
-/** Профиль, өлшемдер, есеп және баптау: оларды 4-адам қосады */
+/** Профиль, өлшемдер, ай есебі, баптау және нәтижемен бөлісу */
 @Composable
-fun ProfilePages(page: Page, g: Gym, go: Guide, today: LocalDate) =
-    if (page.kind == Kind.PROFILE) Links(go) else Soon(page == go.sheet, go)
-
-/** Профиль дайын болғанша осы жерден 2 және 3-адамның беттері ашылады */
-@Composable
-private fun Links(go: Guide) =
-    Column(
-        Modifier.fillMaxSize().padding(16.dp),
-        Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
-    ) {
-        Empty(
-            R.drawable.art_clipboard,
-            tr("Бұл бөлім әзірленіп жатыр", "Раздел в разработке", "Coming soon"),
-            tr("Оны 4-адам қосады", "Его добавит участник 4", "Member 4 will add it"),
-        )
-        SoftButton(tr("Жаттығулар", "Упражнения", "Exercises"), Modifier.fillMaxWidth()) {
-            go.open(Kind.EXERCISES)
-        }
-        SoftButton(
-            tr("Жаттығу тарихы", "История тренировок", "Workout history"),
-            Modifier.fillMaxWidth(),
-        ) {
-            go.open(Kind.HISTORY)
-        }
-    }
-
-/** Уақытша жазу: барлық бет дайын болғанда бұл функция керек болмайды */
-@Composable
-private fun Soon(sheet: Boolean, go: Guide) {
-    val text =
-        @Composable {
-            Empty(
-                R.drawable.art_clipboard,
-                tr("Бұл бөлім әзірленіп жатыр", "Раздел в разработке", "Coming soon"),
-                tr("Оны 4-адам қосады", "Его добавит участник 4", "Member 4 will add it"),
+fun ProfilePages(page: Page, g: Gym, go: Guide, today: LocalDate) {
+    val day = page.date ?: today
+    when (page.kind) {
+        Kind.PROFILE -> ProfileScreen(g, go, today)
+        Kind.MONTH -> MonthScreen(g, go, YearMonth.from(day), today)
+        Kind.MEASURES -> MeasuresScreen(g, go)
+        Kind.SETTINGS -> SettingsScreen(g, go)
+        Kind.SURVEY ->
+            SurveyScreen(
+                g.user,
+                go::back,
+                {
+                    go.back()
+                    go.say(tr("Сақталды", "Сохранено", "Saved"))
+                },
+                g.body.firstNotNullOfOrNull { it.weightKg },
+                SurveyStep.entries[page.id.toInt()],
             )
-        }
-    if (sheet) FloatSheet(tr("Әзірге жоқ", "Пока нет", "Not ready yet"), null, go::hide) { text() }
-    else Box(Modifier.fillMaxSize(), Alignment.Center) { text() }
+        Kind.WEIGHT -> WeightSheet(g, go)
+        Kind.SHARE -> ShareSheet(g, go, Span.valueOf(page.key), day, today)
+        Kind.PASSWORD -> PasswordSheet(go)
+        Kind.LICENSES -> LicensesSheet(go)
+        else -> {}
+    }
 }
